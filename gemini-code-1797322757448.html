@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diş Çürükleri Portalı | Kapsamlı Rehber ve Risk Analizi</title>
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --soft: #ebf1f6;
+      --ink: #17222c;
+      --muted: #56687a;
+      --teal: #0c6e7d;
+      --teal-dark: #074f5a;
+      --teal-light: #e0f3f6;
+      --amber: #c95b0c;
+      --amber-bg: #fff5eb;
+      --green: #237a3b;
+      --red: #b42318;
+      --line: #dbe3ec;
+      --radius: 16px;
+      --shadow: 0 12px 28px rgba(23, 34, 44, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Topbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 66px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      background: var(--teal);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { background: var(--teal-light); color: var(--teal-dark); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(125deg, #074f5a 0%, #0c6e7d 55%, #168a9c 100%);
+      color: #fff;
+      padding: 58px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { color: rgba(255,255,255,0.92); font-size: 1.02rem; margin-bottom: 22px; }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-light { background: #fff; color: var(--teal-dark); }
+    .btn-outline { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); }
+
+    .stats-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat {
+      background: rgba(7, 79, 90, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat strong { display: block; font-size: 1.35rem; color: #7ef2d3; }
+    .stat small { color: rgba(255,255,255,0.88); font-size: 0.84rem; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .sec-title { margin-bottom: 24px; }
+    .sec-title .kicker { color: var(--teal); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .sec-title h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-top: 4px; }
+    .sec-title p { color: var(--muted); margin-top: 6px; max-width: 740px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Interactive Stage Explorer */
+    .stage-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .stage-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--soft);
+      color: var(--teal-dark);
+    }
+
+    /* Risk Quiz */
+    .q-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .q-row:last-of-type { border-bottom: none; }
+    .q-row select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .risk-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--soft);
+      font-size: 0.95rem;
+    }
+
+    /* Checklist */
+    .check-list { display: grid; gap: 10px; margin-top: 12px; }
+    .check-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--soft);
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .check-row input { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--teal); }
+    .check-row.done span { text-decoration: line-through; color: var(--muted); }
+
+    .meter { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 12px 0 6px; }
+    .meter-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.25s ease; }
+
+    /* Table & Note */
+    .tbl-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+    th { background: var(--soft); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+
+    .note {
+      margin-top: 22px;
+      background: var(--amber-bg);
+      border-left: 4px solid var(--amber);
+      padding: 15px 18px;
+      border-radius: 10px;
+      color: #5c2805;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      background: #111b24;
+      color: #b7c6d4;
+      padding: 26px 0;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap topbar">
+      <a href="#" class="logo"><span>🦷</span> Diş Çürükleri Portalı</a>
+      <nav class="nav-links">
+        <a href="#turler">Çürük Türleri</a>
+        <a href="#asamalar">Aşamalar</a>
+        <a href="#tedavi">Tedavi & Çocuklar</a>
+        <a href="#risk">Risk Testi</a>
+        <a href="#rutin">Günlük Rutin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">Kapsamlı Ağız Sağlığı Rehberi</span>
+        <h1>Diş Çürüklerini Anlayın, Erken Yakalayın ve Önleyin</h1>
+        <p>
+          Diş çürüğü; plak içindeki bakterilerin şeker ve karbonhidratlardan ürettiği asitlerin diş dokularını çözmesiyle oluşur.
+          Bu rehber çürük türlerini, ilerleme aşamalarını, tedavi seçeneklerini ve kişisel risk faktörlerini bir arada sunar.
+        </p>
+        <div class="actions">
+          <a href="#asamalar" class="btn btn-light">Aşamaları İncele</a>
+          <a href="#risk" class="btn btn-outline">Çürük Riskini Ölç</a>
+        </div>
+      </div>
+
+      <div class="stats-box">
+        <div class="stat">
+          <strong>pH ~5.5</strong>
+          <small>Mine dokusunda mineral kaybının hızlanabildiği kritik eşik aralığı</small>
+        </div>
+        <div class="stat">
+          <strong>2x2 dk</strong>
+          <small>Florürlü macunla günlük önerilen fırçalama sıklığı ve süresi</small>
+        </div>
+        <div class="stat">
+          <strong>5 Aşama</strong>
+          <small>Beyaz lekeden kök ucu iltihabına uzanan ilerleme süreci</small>
+        </div>
+        <div class="stat">
+          <strong>6 Ay</strong>
+          <small>Gizli arayüz çürüklerinin tespiti için önerilen kontrol aralığı</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="turler">
+    <div class="wrap">
+      <div class="sec-title">
+        <span class="kicker">Sınıflandırma</span>
+        <h2>Başlıca Diş Çürüğü Türleri</h2>
+        <p>Çürükler dişin farklı anatomik bölgelerinde başlayabilir ve yerleşimine göre farklı hızlarda ilerleyebilir.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Çiğneme Yüzeyi (Pit ve Fissür) Çürükleri</h3>
+          <p>Azı dişlerinin girinti ve oluklarında yiyecek artığı ve plak birikmesiyle gelişir; erken dönemde koruyucu fissür örtücülerle önlenebilir.</p>
+        </div>
+        <div class="card">
+          <h3>Arayüz Çürükleri</h3>
+          <p>İki dişin birbirine değdiği dar bölgelerde oluşur. Fırça kılları bu alanlara tam ulaşamadığı için diş ipi/arayüz fırçası kritik önem taşır.</p>
+        </div>
+        <div class="card">
+          <h3>Kök Yüzeyi Çürükleri</h3>
+          <p>Diş eti çekilmesiyle açığa çıkan sement ve dentin yüzeylerinde görülür; kök yüzeyi mineye göre daha yumuşak olduğu için daha hızlı ilerleyebilir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="asamalar">
+    <div class="wrap">
+      <div class="sec-title">
+        <span class="kicker">İnteraktif İnceleme</span>
+        <h2>Diş Çürüğünün 5 İlerleme Aşaması</h2>
+        <p>Aşağıdaki aşamalara tıklayarak belirtileri ve klinik durumu inceleyin.</p>
+      </div>
+
+      <div class="stage-tabs" id="stageTabs">
+        <button class="tab-btn active" data-stage="0">1. Beyaz Leke</button>
+        <button class="tab-btn" data-stage="1">2. Mine Çürüğü</button>
+        <button class="tab-btn" data-stage="2">3. Dentin Çürüğü</button>
+        <button class="tab-btn" data-stage="3">4. Pulpa İltihabı</button>
+        <button class="tab-btn" data-stage="4">5. Apse / İleri Evre</button>
+      </div>
+
+      <div class="stage-panel" id="stagePanel"></div>
+    </div>
+  </section>
+
+  <section id="tedavi">
+    <div class="wrap">
+      <div class="sec-title">
+        <span class="kicker">Tedavi ve Özel Gruplar</span>
+        <h2>Tedavi Yaklaşımları ve Çocuklarda Çürük</h2>
+        <p>Tedavi planı çürüğün derinliğine göre şekillenir; çocuklarda ise süt dişlerinin yer tutucu rolü nedeniyle erken müdahale önemlidir.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 22px;">
+        <div class="card">
+          <h3>Çocuklarda Erken Dönem ve Biberon Çürüğü</h3>
+          <p>
+            Uyku öncesi biberonla süt, mama veya meyve suyu verilmesi dişlerin uzun süre şekerli sıvıyla temas etmesine yol açar.
+            İlk süt dişinin sürmesiyle birlikte nemli bez/yaş fırça ile temizliğe başlanmalı ve gece beslenmesi sonrası dişler temizlenmelidir.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Koruyucu Uygulamalar</h3>
+          <p>
+            Diş hekimi tarafından uygulanan profesyonel flor vernikleri mineyi güçlendirirken, fissür örtücüler azı dişlerindeki derin olukları fiziksel olarak kapatır.
+          </p>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aşama</th>
+              <th>Tipik Belirti</th>
+              <th>Uygulanan Tedavi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Beyaz leke</td>
+              <td>Mat beyaz nokta, ağrı yok</td>
+              <td>Flor uygulaması, remineralizasyon ve hijyen düzenlemesi</td>
+            </tr>
+            <tr>
+              <td>Mine / dentin</td>
+              <td>Pürüz/oyuk, soğuk-tatlı hassasiyeti</td>
+              <td>Çürük temizliği ve kompozit / seramik dolgu veya inley</td>
+            </tr>
+            <tr>
+              <td>Pulpa</td>
+              <td>Uzayan sıcak-soğuk ağrısı, kendiliğinden ağrı</td>
+              <td>Kanal tedavisi ve üst restorasyon</td>
+            </tr>
+            <tr>
+              <td>Apse / ileri hasar</td>
+              <td>Şişlik, çiğneme ağrısı, ateş</td>
+              <td>Drenaj/kanal tedavisi veya diş çekimi ve uygun protez/implant</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="risk">
+    <div class="wrap">
+      <div class="sec-title">
+        <span class="kicker">Öz Değerlendirme</span>
+        <h2>İnteraktif Çürük Riski Değerlendirmesi</h2>
+        <p>Alışkanlıklarınıza göre genel risk profilinizi görün. (Bu araç tıbbi tanı yerine geçmez.)</p>
+      </div>
+
+      <div class="card">
+        <div class="q-row">
+          <span>Günlük fırçalama düzeniniz</span>
+          <select id="qBrush">
+            <option value="0">Günde 2 kez, florürlü macunla</option>
+            <option value="1">Günde 1 kez veya düzensiz</option>
+            <option value="2">Nadiren fırçalıyorum</option>
+          </select>
+        </div>
+        <div class="q-row">
+          <span>Diş ipi / arayüz temizliği sıklığı</span>
+          <select id="qFloss">
+            <option value="0">Günde 1 kez veya haftada çoğu gün</option>
+            <option value="1">Haftada 1-2 kez</option>
+            <option value="2">Hiç yapmıyorum</option>
+          </select>
+        </div>
+        <div class="q-row">
+          <span>Şekerli / asitli gıda ve içecek tüketimi</span>
+          <select id="qSugar">
+            <option value="0">Düşük / yalnızca ana öğünlerde</option>
+            <option value="1">Ara öğünlerde sık sık</option>
+            <option value="2">Gün boyu sık tüketim veya yatmadan önce</option>
+          </select>
+        </div>
+        <div class="q-row">
+          <span>Ağız kuruluğu veya diş hassasiyeti</span>
+          <select id="qDry">
+            <option value="0">Yok</option>
+            <option value="1">Bazen oluyor</option>
+            <option value="2">Sıkça yaşıyorum</option>
+          </select>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <button class="btn btn-teal" id="calcRiskBtn" type="button">Riski Hesapla</button>
+        </div>
+
+        <div class="risk-box" id="riskOutput">
+          Seçimlerinizi yapıp <strong>Riski Hesapla</strong> butonuna basın.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rutin">
+    <div class="wrap">
+      <div class="sec-title">
+        <span class="kicker">Uygulama Takibi</span>
+        <h2>Günlük Korunma Kontrol Listesi</h2>
+      </div>
+
+      <div class="card">
+        <strong>Tamamlanma: <span id="pctLabel">0%</span></strong>
+        <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+
+        <div class="check-list" id="routineList">
+          <label class="check-row"><input type="checkbox" /><span>Sabah ve akşam 2 dakika florürlü diş macunu ile fırçaladım.</span></label>
+          <label class="check-row"><input type="checkbox" /><span>Diş aralarını diş ipi veya arayüz fırçasıyla temizledim.</span></label>
+          <label class="check-row"><input type="checkbox" /><span>Şekerli/asitli atıştırmaları sınırlayıp su içtim.</span></label>
+          <label class="check-row"><input type="checkbox" /><span>Düzenli diş hekimi kontrol randevumu takip ediyorum.</span></label>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Önemli Uyarı:</strong> Bu site bilgilendirme amaçlı hazırlanmıştır. Şiddetli ağrı, yüz veya çenede şişlik, ateş veya yutma güçlüğü varsa vakit kaybetmeden diş hekimine ya da acil servise başvurun.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Diş Çürükleri Portalı — Tek dosya HTML/CSS/JavaScript eğitim kaynağı.
+    </div>
+  </footer>
+
+  <script>
+    const stages = [
+      {
+        title: "1. Aşama: Başlangıç Demineralizasyonu (Beyaz Leke)",
+        desc: "Asit atakları mine yüzeyinden kalsiyum ve fosfat kaybına yol açar; tebeşirimsi beyaz bir leke oluşur. Kavite henüz yoktur ve remineralizasyonla geri döndürülebilir.",
+        pain: "Ağrı: Yok",
+        reversibility: "Durum: Geri döndürülebilir"
+      },
+      {
+        title: "2. Aşama: Mine Çürüğü",
+        desc: "Mineral kaybı ilerleyerek mine tabakasında küçük bir oyuk/pürüz oluşturur. Mine dokusunda sinir lifleri bulunmadığından çoğu zaman ağrı hissedilmez.",
+        pain: "Ağrı: Genellikle yok",
+        reversibility: "Durum: Dolgu veya koruyucu müdahale gerekir"
+      },
+      {
+        title: "3. Aşama: Dentin Çürüğü",
+        desc: "Çürük mineyi geçip mikroskobik tübüller içeren dentine ulaşır. Dentin mineye göre daha yumuşak olduğu için çürük daha hızlı derinleşir.",
+        pain: "Ağrı: Soğuk, sıcak veya tatlıda hassasiyet",
+        reversibility: "Durum: Restoratif tedavi (dolgu) gerekir"
+      },
+      {
+        title: "4. Aşama: Pulpa İltihabı (Pulpitis)",
+        desc: "Bakteri ve ürünleri dişin içindeki damar-sinir paketine ulaşır. Dokuda basınç ve iltihap gelişebilir.",
+        pain: "Ağrı: Kendiliğinden başlayan veya uzayan ağrı",
+        reversibility: "Durum: Kanal tedavisi değerlendirilir"
+      },
+      {
+        title: "5. Aşama: Apse ve İleri Evre",
+        desc: "Tedavi edilmeyen enfeksiyon kök ucundan çevre kemik ve yumuşak dokulara yayılabilir.",
+        pain: "Ağrı: Zonklama, çiğneme ağrısı, şişlik",
+        reversibility: "Durum: Acil klinik değerlendirme gerekir"
+      }
+    ];
+
+    const tabs = document.querySelectorAll("#stageTabs .tab-btn");
+    const panel = document.getElementById("stagePanel");
+
+    function renderStage(idx) {
+      const s = stages[idx];
+      panel.innerHTML = `
+        <h3>${s.title}</h3>
+        <p style="margin-top:8px; color:var(--muted);">${s.desc}</p>
+        <div class="stage-badges">
+          <span class="badge">${s.pain}</span>
+          <span class="badge">${s.reversibility}</span>
+        </div>
+      `;
+      tabs.forEach((b, i) => b.classList.toggle("active", i === idx));
+    }
+
+    tabs.forEach(btn => {
+      btn.addEventListener("click", () => renderStage(Number(btn.dataset.stage)));
+    });
+    renderStage(0);
+
+    document.getElementById("calcRiskBtn").addEventListener("click", () => {
+      const score =
+        Number(document.getElementById("qBrush").value) +
+        Number(document.getElementById("qFloss").value) +
+        Number(document.getElementById("qSugar").value) +
+        Number(document.getElementById("qDry").value);
+
+      const out = document.getElementById("riskOutput");
+      if (score <= 2) {
+        out.innerHTML = `<strong style="color:var(--green);">Düşük Risk Profili (Skor: ${score}/8)</strong><br>Mevcut koruyucu alışkanlıklarınız çürük riskini azaltmaya yardımcı oluyor. Düzenli diş hekimi kontrollerini sürdürün.`;
+      } else if (score <= 5) {
+        out.innerHTML = `<strong style="color:var(--amber);">Orta Risk Profili (Skor: ${score}/8)</strong><br>Fırçalama sıklığı, arayüz temizliği veya ara öğün alışkanlıklarında iyileştirme yapmanız çürük oluşumunu belirgin şekilde azaltabilir.`;
+      } else {
+        out.innerHTML = `<strong style="color:var(--red);">Yüksek Risk Profili (Skor: ${score}/8)</strong><br>Çürük gelişimi açısından risk faktörleriniz belirgin. Diş hekiminizden kişiye özel flor/koruyucu planı ve muayene desteği almanız önerilir.`;
+      }
+    });
+
+    const checks = document.querySelectorAll('#routineList input[type="checkbox"]');
+    const pctLabel = document.getElementById("pctLabel");
+    const meterFill = document.getElementById("meterFill");
+
+    function syncRoutine() {
+      const doneCount = Array.from(checks).filter(c => c.checked).length;
+      const pct = Math.round((doneCount / checks.length) * 100);
+      pctLabel.textContent = pct + "%";
+      meterFill.style.width = pct + "%";
+      checks.forEach(c => c.closest(".check-row").classList.toggle("done", c.checked));
+    }
+
+    checks.forEach(c => c.addEventListener("change", syncRoutine));
+  </script>
+</body>
+</html>
